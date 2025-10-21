@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido de Namoro 💜</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at 50% 20%, #1b0033, #000000 90%);
+      overflow: hidden;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #c084fc;
+      margin-bottom: 1em;
+      text-shadow: 0 0 10px #9d4edd;
+    }
+
+    .button-container {
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      font-size: 1.2em;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #sim {
+      background-color: #8b5cf6;
+      color: white;
+      box-shadow: 0 0 10px #a855f7;
+    }
+
+    #sim:hover {
+      background-color: #7c3aed;
+      transform: scale(1.1);
+    }
+
+    #nao {
+      background-color: #4c1d95;
+      color: white;
+      position: relative;
+    }
+
+    .stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <h1>Quer namorar comigo? 💜</h1>
+  <div class="button-container">
+    <button id="sim">Sim 💞</button>
+    <button id="nao">Ah... não sei 🤔</button>
+  </div>
+
+  <script>
+    // Gera estrelas aleatórias
+    const starsContainer = document.querySelector('.stars');
+    for (let i = 0; i < 150; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      const size = Math.random() * 2 + 'px';
+      star.style.width = size;
+      star.style.height = size;
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+      starsContainer.appendChild(star);
+    }
+
+    // Botão que foge
+    const nao = document.getElementById('nao');
+    let count = 0;
+
+    nao.addEventListener('mouseover', () => {
+      if (count < 3) {
+        nao.style.position = 'absolute';
+        nao.style.top = Math.random() * 80 + '%';
+        nao.style.left = Math.random() * 80 + '%';
+        count++;
+      }
+    });
+
+    // Quando clicar em "Sim"
+    document.getElementById('sim').addEventListener('click', () => {
+      document.body.innerHTML = "<h1>Sabia que você ia dizer sim! 💜🌙<br>Te amo!</h1>";
+    });
+  </script>
+</body>
+</html>
